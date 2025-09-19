@@ -1,0 +1,566 @@
+[
+  {
+    "question_en": "What time do you usually wake up?",
+    "question_pt": "Que horas você geralmente acorda?",
+    "options": {
+      "a": "I usually wake up at 7 a.m.",
+      "b": "I waking up at 7 a.m.",
+      "c": "I will wake up at 7 a.m.",
+      "d": "I woke up at 7 a.m."
+    },
+    "answer": "a",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Where does she live?",
+    "question_pt": "Onde ela mora?",
+    "options": {
+      "a": "She living in London.",
+      "b": "She lives in London.",
+      "c": "She live in London.",
+      "d": "She will lives in London."
+    },
+    "answer": "b",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "When do they play football?",
+    "question_pt": "Quando eles jogam futebol?",
+    "options": {
+      "a": "They play football on Sundays.",
+      "b": "They playing football on Sundays.",
+      "c": "They are play football on Sundays.",
+      "d": "They played football on Sundays."
+    },
+    "answer": "a",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Who teaches you English?",
+    "question_pt": "Quem te ensina inglês?",
+    "options": {
+      "a": "My teacher teach me English.",
+      "b": "My teacher teaching me English.",
+      "c": "My teacher teaches me English.",
+      "d": "My teacher will teach me English."
+    },
+    "answer": "c",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Do you like pizza?",
+    "question_pt": "Você gosta de pizza?",
+    "options": {
+      "a": "Yes, I likes pizza.",
+      "b": "Yes, I like pizza.",
+      "c": "Yes, I am like pizza.",
+      "d": "Yes, I liking pizza."
+    },
+    "answer": "b",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Does he work in an office?",
+    "question_pt": "Ele trabalha em um escritório?",
+    "options": {
+      "a": "Yes, he working in an office.",
+      "b": "Yes, he works in an office.",
+      "c": "Yes, he work in an office.",
+      "d": "Yes, he is work in an office."
+    },
+    "answer": "b",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Will you travel tomorrow?",
+    "question_pt": "Você viajará amanhã?",
+    "options": {
+      "a": "Yes, I travel tomorrow.",
+      "b": "Yes, I am traveling tomorrow.",
+      "c": "Yes, I will travel tomorrow.",
+      "d": "Yes, I traveled tomorrow."
+    },
+    "answer": "c",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "Where will they stay in Paris?",
+    "question_pt": "Onde eles ficarão em Paris?",
+    "options": {
+      "a": "They stays in a hotel.",
+      "b": "They will stay in a hotel.",
+      "c": "They staying in a hotel.",
+      "d": "They stayed in a hotel."
+    },
+    "answer": "b",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "What will she buy at the market?",
+    "question_pt": "O que ela comprará no mercado?",
+    "options": {
+      "a": "She buys apples.",
+      "b": "She buying apples.",
+      "c": "She will buy apples.",
+      "d": "She bought apples."
+    },
+    "answer": "c",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "When will you call me?",
+    "question_pt": "Quando você vai me ligar?",
+    "options": {
+      "a": "I call you later.",
+      "b": "I called you later.",
+      "c": "I am calling you later.",
+      "d": "I will call you later."
+    },
+    "answer": "d",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "Who will help us with the project?",
+    "question_pt": "Quem vai nos ajudar com o projeto?",
+    "options": {
+      "a": "John will helps us.",
+      "b": "John help us.",
+      "c": "John will help us.",
+      "d": "John helped us."
+    },
+    "answer": "c",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "Will it rain tomorrow?",
+    "question_pt": "Vai chover amanhã?",
+    "options": {
+      "a": "Yes, it rains tomorrow.",
+      "b": "Yes, it raining tomorrow.",
+      "c": "Yes, it will rain tomorrow.",
+      "d": "Yes, it rained tomorrow."
+    },
+    "answer": "c",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "What are you doing now?",
+    "question_pt": "O que você está fazendo agora?",
+    "options": {
+      "a": "I do my homework.",
+      "b": "I am do my homework.",
+      "c": "I am doing my homework.",
+      "d": "I will do my homework."
+    },
+    "answer": "c",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "Where are they going?",
+    "question_pt": "Para onde eles estão indo?",
+    "options": {
+      "a": "They going to the park.",
+      "b": "They are going to the park.",
+      "c": "They go to the park.",
+      "d": "They will go to the park."
+    },
+    "answer": "b",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "Who is she talking to?",
+    "question_pt": "Com quem ela está falando?",
+    "options": {
+      "a": "She talking to her friend.",
+      "b": "She talks to her friend.",
+      "c": "She is talking to her friend.",
+      "d": "She will talk to her friend."
+    },
+    "answer": "c",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "When are we meeting again?",
+    "question_pt": "Quando nos encontraremos de novo?",
+    "options": {
+      "a": "We are meet tomorrow.",
+      "b": "We meet tomorrow.",
+      "c": "We are meeting tomorrow.",
+      "d": "We will meeting tomorrow."
+    },
+    "answer": "c",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "Why are you studying English?",
+    "question_pt": "Por que você está estudando inglês?",
+    "options": {
+      "a": "Because I need for my job.",
+      "b": "Because I needs for my job.",
+      "c": "Because I am need for my job.",
+      "d": "Because I need it for my job."
+    },
+    "answer": "d",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "Are they watching TV now?",
+    "question_pt": "Eles estão assistindo TV agora?",
+    "options": {
+      "a": "Yes, they watch TV now.",
+      "b": "Yes, they are watching TV now.",
+      "c": "Yes, they watching TV now.",
+      "d": "Yes, they watched TV now."
+    },
+    "answer": "b",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "What is your name?",
+    "question_pt": "Qual é o seu nome?",
+    "options": {
+      "a": "My name is John.",
+      "b": "I name is John.",
+      "c": "My names John.",
+      "d": "I am name John."
+    },
+    "answer": "a",
+    "topic": "Question Words"
+  },
+  {
+    "question_en": "Where is the library?",
+    "question_pt": "Onde fica a biblioteca?",
+    "options": {
+      "a": "The library is next to the park.",
+      "b": "The library are next to the park.",
+      "c": "Library next to the park.",
+      "d": "The library will next to the park."
+    },
+    "answer": "a",
+    "topic": "Question Words"
+  },
+  {
+    "question_en": "When is your birthday?",
+    "question_pt": "Quando é seu aniversário?",
+    "options": {
+      "a": "My birthday is in July.",
+      "b": "My birthday on July.",
+      "c": "Birthday is July.",
+      "d": "I birthday is July."
+    },
+    "answer": "a",
+    "topic": "Question Words"
+  },
+  {
+    "question_en": "Who is your best friend?",
+    "question_pt": "Quem é seu melhor amigo?",
+    "options": {
+      "a": "My best friend is Anna.",
+      "b": "Best friend Anna.",
+      "c": "My friend best Anna.",
+      "d": "My best friend Anna is."
+    },
+    "answer": "a",
+    "topic": "Question Words"
+  },
+  {
+    "question_en": "Why are you late?",
+    "question_pt": "Por que você está atrasado?",
+    "options": {
+      "a": "Because the bus was late.",
+      "b": "Because bus late.",
+      "c": "Bus late because.",
+      "d": "I late because bus."
+    },
+    "answer": "a",
+    "topic": "Question Words"
+  },
+  {
+    "question_en": "How old are you?",
+    "question_pt": "Quantos anos você tem?",
+    "options": {
+      "a": "I am 20 years old.",
+      "b": "I have 20 years.",
+      "c": "I 20 years old.",
+      "d": "20 years old I am."
+    },
+    "answer": "a",
+    "topic": "Question Words"
+  },
+  {
+    "question_en": "What color is your car?",
+    "question_pt": "De que cor é o seu carro?",
+    "options": {
+      "a": "My car is red.",
+      "b": "Car red.",
+      "c": "Is red my car.",
+      "d": "Red car my is."
+    },
+    "answer": "a",
+    "topic": "Question Words"
+  },
+  {
+    "question_en": "Where do you work?",
+    "question_pt": "Onde você trabalha?",
+    "options": {
+      "a": "I works at a bank.",
+      "b": "I work at a bank.",
+      "c": "I am work at a bank.",
+      "d": "I working at a bank."
+    },
+    "answer": "b",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "When do classes start?",
+    "question_pt": "Quando as aulas começam?",
+    "options": {
+      "a": "Classes start at 8 a.m.",
+      "b": "Classes starts at 8 a.m.",
+      "c": "Classes are start at 8 a.m.",
+      "d": "Classes starting at 8 a.m."
+    },
+    "answer": "a",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Do they speak English?",
+    "question_pt": "Eles falam inglês?",
+    "options": {
+      "a": "Yes, they speaks English.",
+      "b": "Yes, they speak English.",
+      "c": "Yes, they are speak English.",
+      "d": "Yes, they speaking English."
+    },
+    "answer": "b",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Will she come to the party?",
+    "question_pt": "Ela vai vir para a festa?",
+    "options": {
+      "a": "Yes, she come to the party.",
+      "b": "Yes, she is come to the party.",
+      "c": "Yes, she will come to the party.",
+      "d": "Yes, she coming to the party."
+    },
+    "answer": "c",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "How will they get to the airport?",
+    "question_pt": "Como eles vão chegar ao aeroporto?",
+    "options": {
+      "a": "They will go by taxi.",
+      "b": "They goes by taxi.",
+      "c": "They going by taxi.",
+      "d": "They will by taxi."
+    },
+    "answer": "a",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "Who are you waiting for?",
+    "question_pt": "Quem você está esperando?",
+    "options": {
+      "a": "I waiting for my friend.",
+      "b": "I am waiting for my friend.",
+      "c": "I wait for my friend.",
+      "d": "I will wait for my friend."
+    },
+    "answer": "b",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "Are you studying now?",
+    "question_pt": "Você está estudando agora?",
+    "options": {
+      "a": "Yes, I study now.",
+      "b": "Yes, I am studying now.",
+      "c": "Yes, I am study now.",
+      "d": "Yes, I studying now."
+    },
+    "answer": "b",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "What do you usually eat for breakfast?",
+    "question_pt": "O que você geralmente come no café da manhã?",
+    "options": {
+      "a": "I usually eat bread and coffee.",
+      "b": "I usually eats bread and coffee.",
+      "c": "I usually eating bread and coffee.",
+      "d": "I usually ate bread and coffee."
+    },
+    "answer": "a",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Does your father drive a car?",
+    "question_pt": "Seu pai dirige um carro?",
+    "options": {
+      "a": "Yes, he drive a car.",
+      "b": "Yes, he drives a car.",
+      "c": "Yes, he driving a car.",
+      "d": "Yes, he is drives a car."
+    },
+    "answer": "b",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Where will you go on vacation?",
+    "question_pt": "Onde você vai nas férias?",
+    "options": {
+      "a": "I go to the beach.",
+      "b": "I will go to the beach.",
+      "c": "I going to the beach.",
+      "d": "I goes to the beach."
+    },
+    "answer": "b",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "When will the movie start?",
+    "question_pt": "Quando o filme vai começar?",
+    "options": {
+      "a": "It start at 9 p.m.",
+      "b": "It starts at 9 p.m.",
+      "c": "It will start at 9 p.m.",
+      "d": "It starting at 9 p.m."
+    },
+    "answer": "c",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "Why is he running?",
+    "question_pt": "Por que ele está correndo?",
+    "options": {
+      "a": "Because he late.",
+      "b": "Because he is late.",
+      "c": "Because late he is.",
+      "d": "Because is he late."
+    },
+    "answer": "b",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "What are you reading?",
+    "question_pt": "O que você está lendo?",
+    "options": {
+      "a": "I read a book.",
+      "b": "I am read a book.",
+      "c": "I am reading a book.",
+      "d": "I reading a book."
+    },
+    "answer": "c",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "Who do you usually sit next to?",
+    "question_pt": "Ao lado de quem você geralmente senta?",
+    "options": {
+      "a": "I usually sit next to Maria.",
+      "b": "I usually sits next to Maria.",
+      "c": "I usually sitting next to Maria.",
+      "d": "I sit usually next to Maria."
+    },
+    "answer": "a",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "When are you leaving?",
+    "question_pt": "Quando você está saindo?",
+    "options": {
+      "a": "I leaving tomorrow.",
+      "b": "I will leaving tomorrow.",
+      "c": "I am leaving tomorrow.",
+      "d": "I leaves tomorrow."
+    },
+    "answer": "c",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "What time will the train arrive?",
+    "question_pt": "A que horas o trem vai chegar?",
+    "options": {
+      "a": "It arrives at 10.",
+      "b": "It will arrive at 10.",
+      "c": "It arriving at 10.",
+      "d": "It arrive at 10."
+    },
+    "answer": "b",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "How are you feeling?",
+    "question_pt": "Como você está se sentindo?",
+    "options": {
+      "a": "I am feeling good.",
+      "b": "I feel good now.",
+      "c": "I feeling good.",
+      "d": "I am feel good."
+    },
+    "answer": "a",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "Do you have any brothers?",
+    "question_pt": "Você tem irmãos?",
+    "options": {
+      "a": "Yes, I have two brothers.",
+      "b": "Yes, I has two brothers.",
+      "c": "Yes, I having two brothers.",
+      "d": "Yes, I had two brothers."
+    },
+    "answer": "a",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Who will cook dinner tonight?",
+    "question_pt": "Quem vai cozinhar o jantar hoje à noite?",
+    "options": {
+      "a": "My mother cook dinner.",
+      "b": "My mother cooks dinner.",
+      "c": "My mother is cook dinner.",
+      "d": "My mother will cook dinner."
+    },
+    "answer": "d",
+    "topic": "Future Simple"
+  },
+  {
+    "question_en": "Where are you going this weekend?",
+    "question_pt": "Para onde você vai neste fim de semana?",
+    "options": {
+      "a": "I go to the beach.",
+      "b": "I am going to the beach.",
+      "c": "I will going to the beach.",
+      "d": "I goes to the beach."
+    },
+    "answer": "b",
+    "topic": "Present Continuous"
+  },
+  {
+    "question_en": "When do you usually go shopping?",
+    "question_pt": "Quando você geralmente vai às compras?",
+    "options": {
+      "a": "I usually go on Saturdays.",
+      "b": "I usually goes on Saturdays.",
+      "c": "I usually going on Saturdays.",
+      "d": "I usually went on Saturdays."
+    },
+    "answer": "a",
+    "topic": "Present Simple"
+  },
+  {
+    "question_en": "Why will she study hard?",
+    "question_pt": "Por que ela vai estudar bastante?",
+    "options": {
+      "a": "Because she need to pass.",
+      "b": "Because she will need to pass.",
+      "c": "Because she needs to pass.",
+      "d": "Because needs she to pass."
+    },
+    "answer": "c",
+    "topic": "Future Simple"
+  }
+]

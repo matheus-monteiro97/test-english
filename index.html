@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>English Quiz</h1>
+    
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-text" id="progress-text">Question 1 of 10</div>
+    </div>
+    
+    <!-- Quiz Container -->
+    <div id="quiz-content">
+      <div id="question-container">
+        <div id="topic-badge" class="topic-badge"></div>
+        <p id="question"></p>
+        <button id="show-translation">Show Translation</button>
+        <p id="translation" class="hidden"></p>
+      </div>
+
+      <div id="options-container"></div>
+
+      <button id="next-btn" class="hidden">Next Question</button>
+    </div>
+
+    <!-- Results Container -->
+    <div id="results-container" class="results-container hidden">
+      <h2>Round Results</h2>
+      
+      <div class="score-display" id="score-display"></div>
+      
+      <div class="score-message" id="score-message"></div>
+      
+      <div class="performance-stats">
+        <div class="stat">
+          <div class="stat-number" id="correct-answers">0</div>
+          <div class="stat-label">Correct</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number" id="wrong-answers">0</div>
+          <div class="stat-label">Wrong</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number" id="accuracy">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+      </div>
+
+      <button id="new-round-btn">New Round</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+        {
+            "question_en": "Identify the question word in: '_____ does the platform manage?' (forensic dental reports)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ a plataforma gerencia?' (laudos periciais odontológicos)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "Who"
+            },
+            "answer": "a",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ do forensic experts work with this platform?' (in field and office environments)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ os peritos forenses trabalham com esta plataforma?' (em ambientes de campo e escritório)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "Who"
+            },
+            "answer": "b",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ will the Web App be delivered?' (April 17th or 24th)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ o Web App será entregue?' (17 ou 24 de abril)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "Why"
+            },
+            "answer": "c",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ uses the forensic platform?' (odonto-legal experts, forensic dentists)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ usa a plataforma forense?' (peritos odontolegais, dentistas forenses)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "Who"
+            },
+            "answer": "d",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ does the system store evidence?' (securely in a digital database)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ o sistema armazena evidências?' (seguramente em um banco de dados digital)",
+            "options": {
+            "a": "What",
+            "b": "How",
+            "c": "When",
+            "d": "Where"
+            },
+            "answer": "b",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ is the platform important for forensic work?' (modernizes and centralizes management)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ a plataforma é importante para o trabalho forense?' (moderniza e centraliza a gestão)",
+            "options": {
+            "a": "How",
+            "b": "Where",
+            "c": "Why",
+            "d": "What"
+            },
+            "answer": "c",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Transform to Present Simple: 'The platform includes a Web App and Mobile App.'",
+            "question_pt": "Transforme para Present Simple: 'A plataforma inclui um Web App e Mobile App.'",
+            "options": {
+            "a": "The platform include a Web App and Mobile App",
+            "b": "The platform including a Web App and Mobile App",
+            "c": "The platform includes a Web App and Mobile App",
+            "d": "The platform will including a Web App and Mobile App"
+            },
+            "answer": "c",
+            "topic": "Present Simple"
+        },
+        {
+            "question_en": "Complete in Present Simple: 'Forensic experts _____ new cases in the system.'",
+            "question_pt": "Complete no Present Simple: 'Peritos forenses _____ novos casos no sistema.'",
+            "options": {
+            "a": "registers",
+            "b": "register",
+            "c": "registering",
+            "d": "will register"
+            },
+            "answer": "b",
+            "topic": "Present Simple"
+        },
+        {
+            "question_en": "Choose the correct Present Simple form: 'The system _____ users to upload radiographic images.'",
+            "question_pt": "Escolha a forma correta do Present Simple: 'O sistema _____ aos usuários fazer upload de imagens radiográficas.'",
+            "options": {
+            "a": "allow",
+            "b": "allowing",
+            "c": "allows",
+            "d": "will allowing"
+            },
+            "answer": "c",
+            "topic": "Present Simple"
+        },
+        {
+            "question_en": "Complete in Present Simple: 'The mobile app _____ photographs with the device camera.'",
+            "question_pt": "Complete no Present Simple: 'O aplicativo móvel _____ fotografias com a câmera do dispositivo.'",
+            "options": {
+            "a": "capture",
+            "b": "captures",
+            "c": "capturing",
+            "d": "will capturing"
+            },
+            "answer": "b",
+            "topic": "Present Simple"
+        },
+        {
+            "question_en": "Transform to Future Simple: 'The team develops the Web App first.'",
+            "question_pt": "Transforme para Future Simple: 'A equipe desenvolve primeiro o Web App.'",
+            "options": {
+            "a": "The team develop the Web App first",
+            "b": "The team develops the Web App first",
+            "c": "The team will develop the Web App first",
+            "d": "The team developing the Web App first"
+            },
+            "answer": "c",
+            "topic": "Future Simple"
+        },
+        {
+            "question_en": "Choose the correct Future Simple form: 'The platform _____ forensic dental report management.'",
+            "question_pt": "Escolha a forma correta do Future Simple: 'A plataforma _____ a gestão de laudos periciais odontológicos.'",
+            "options": {
+            "a": "modernizes",
+            "b": "will modernize",
+            "c": "modernizing",
+            "d": "modernized"
+            },
+            "answer": "b",
+            "topic": "Future Simple"
+        },
+        {
+            "question_en": "Complete in Future Simple: 'Users _____ the system via Web and Mobile.'",
+            "question_pt": "Complete no Future Simple: 'Os usuários _____ o sistema via Web e Mobile.'",
+            "options": {
+            "a": "access",
+            "b": "accessing",
+            "c": "will access",
+            "d": "accessed"
+            },
+            "answer": "c",
+            "topic": "Future Simple"
+        },
+        {
+            "question_en": "Transform to Future Simple: 'The system generates reports automatically.'",
+            "question_pt": "Transforme para Future Simple: 'O sistema gera relatórios automaticamente.'",
+            "options": {
+            "a": "The system generates reports automatically",
+            "b": "The system generating reports automatically",
+            "c": "The system will generate reports automatically",
+            "d": "The system generated reports automatically"
+            },
+            "answer": "c",
+            "topic": "Future Simple"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ type of images does the platform manage?' (radiographs and odontograms)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ tipo de imagens a plataforma gerencia?' (radiografias e odontogramas)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "Who"
+            },
+            "answer": "a",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ can experts capture evidence?' (in the field using the mobile app)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ os peritos podem capturar evidências?' (no campo usando o aplicativo móvel)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "How"
+            },
+            "answer": "b",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ will the Mobile App be available?'",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ o Mobile App estará disponível?'",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "Who"
+            },
+            "answer": "c",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ can access different system profiles?' (administrators, experts, and assistants)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ pode acessar diferentes perfis do sistema?' (administradores, peritos e assistentes)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "Who"
+            },
+            "answer": "d",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ does the system compare dental records?' (using AI algorithms)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ o sistema compara registros dentários?' (usando algoritmos de IA)",
+            "options": {
+            "a": "What",
+            "b": "How",
+            "c": "When",
+            "d": "Where"
+            },
+            "answer": "b",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ does the platform include digital signatures?' (for official validation)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ a plataforma inclui assinaturas digitais?' (para validação oficial)",
+            "options": {
+            "a": "What",
+            "b": "How",
+            "c": "Why",
+            "d": "Where"
+            },
+            "answer": "c",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Choose the correct Present Simple form: 'The database _____ identified and unidentified patients.'",
+            "question_pt": "Escolha a forma correta do Present Simple: 'O banco de dados _____ pacientes identificados e não identificados.'",
+            "options": {
+            "a": "store",
+            "b": "storing",
+            "c": "stores",
+            "d": "will storing"
+            },
+            "answer": "c",
+            "topic": "Present Simple"
+        },
+        {
+            "question_en": "Complete in Present Simple: 'The system _____ secure authentication for users.'",
+            "question_pt": "Complete no Present Simple: 'O sistema _____ autenticação segura para usuários.'",
+            "options": {
+            "a": "provide",
+            "b": "provides",
+            "c": "providing",
+            "d": "will providing"
+            },
+            "answer": "b",
+            "topic": "Present Simple"
+        },
+        {
+            "question_en": "Transform to Present Simple: 'AI algorithms analyze dental patterns automatically.'",
+            "question_pt": "Transforme para Present Simple: 'Algoritmos de IA analisam padrões dentários automaticamente.'",
+            "options": {
+            "a": "AI algorithms analyzes dental patterns automatically",
+            "b": "AI algorithms analyze dental patterns automatically",
+            "c": "AI algorithms analyzing dental patterns automatically",
+            "d": "AI algorithms will analyzing dental patterns automatically"
+            },
+            "answer": "b",
+            "topic": "Present Simple"
+        },
+        {
+            "question_en": "Choose the correct Present Simple form: 'The mobile app _____ data with the Web App.'",
+            "question_pt": "Escolha a forma correta do Present Simple: 'O aplicativo móvel _____ dados com o Web App.'",
+            "options": {
+            "a": "synchronize",
+            "b": "synchronizes",
+            "c": "synchronizing",
+            "d": "will synchronizing"
+            },
+            "answer": "b",
+            "topic": "Present Simple"
+        },
+        {
+            "question_en": "Transform to Future Simple: 'The platform integrates with forensic systems.'",
+            "question_pt": "Transforme para Future Simple: 'A plataforma se integra com sistemas forenses.'",
+            "options": {
+            "a": "The platform integrates with forensic systems",
+            "b": "The platform integrating with forensic systems",
+            "c": "The platform will integrate with forensic systems",
+            "d": "The platform integrated with forensic systems"
+            },
+            "answer": "c",
+            "topic": "Future Simple"
+        },
+        {
+            "question_en": "Complete in Future Simple: 'Experts _____ notifications about case updates.'",
+            "question_pt": "Complete no Future Simple: 'Os peritos _____ notificações sobre atualizações de casos.'",
+            "options": {
+            "a": "receive",
+            "b": "receiving",
+            "c": "will receive",
+            "d": "received"
+            },
+            "answer": "c",
+            "topic": "Future Simple"
+        },
+        {
+            "question_en": "Choose the correct Future Simple form: 'The system _____ data to partner institutions.'",
+            "question_pt": "Escolha a forma correta do Future Simple: 'O sistema _____ dados para instituições parceiras.'",
+            "options": {
+            "a": "exports",
+            "b": "exporting",
+            "c": "will export",
+            "d": "exported"
+            },
+            "answer": "c",
+            "topic": "Future Simple"
+        },
+        {
+            "question_en": "Transform to Future Simple: 'Users sign reports digitally for validation.'",
+            "question_pt": "Transforme para Future Simple: 'Os usuários assinam relatórios digitalmente para validação.'",
+            "options": {
+            "a": "Users sign reports digitally for validation",
+            "b": "Users signing reports digitally for validation",
+            "c": "Users will sign reports digitally for validation",
+            "d": "Users signed reports digitally for validation"
+            },
+            "answer": "c",
+            "topic": "Future Simple"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ formats does the system support?' (PDF with professional formatting)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ formatos o sistema suporta?' (PDF com formatação profissional)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "How"
+            },
+            "answer": "a",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ are the odontological images stored?' (in a secure digital database)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ as imagens odontológicas são armazenadas?' (em um banco de dados digital seguro)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "Who"
+            },
+            "answer": "b",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ do users receive notifications?' (when cases are updated)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ os usuários recebem notificações?' (quando casos são atualizados)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "How"
+            },
+            "answer": "c",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ manages user permissions in the system?' (administrators)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ gerencia permissões de usuário no sistema?' (administradores)",
+            "options": {
+            "a": "What",
+            "b": "Where",
+            "c": "When",
+            "d": "Who"
+            },
+            "answer": "d",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ does the mobile app improve field work?' (by allowing quick evidence capture)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ o aplicativo móvel melhora o trabalho de campo?' (permitindo captura rápida de evidências)",
+            "options": {
+            "a": "What",
+            "b": "How",
+            "c": "When",
+            "d": "Where"
+            },
+            "answer": "b",
+            "topic": "Questions"
+        },
+        {
+            "question_en": "Identify the question word in: '_____ is the platform accessible via Web and Mobile?' (to provide flexibility)",
+            "question_pt": "Identifique a palavra interrogativa em: '_____ a plataforma é acessível via Web e Mobile?' (para fornecer flexibilidade)",
+            "options": {
+            "a": "What",
+            "b": "How",
+            "c": "Why",
+            "d": "Where"
+            },
+            "answer": "c",
+            "topic": "Questions"
+        }
+    ];
+
+    // Global variables for quiz control
+    let currentQuestion = {};
+    let questionCount = 0;
+    let correctAnswers = 0;
+    let usedQuestions = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      startNewRound();
+
+      document.getElementById("show-translation").addEventListener("click", () => {
+        document.getElementById("translation").classList.remove("hidden");
+        document.getElementById("show-translation").style.display = "none";
+      });
+
+      document.getElementById("next-btn").addEventListener("click", () => {
+        if (questionCount < 10) {
+          loadNewQuestion();
+        } else {
+          showResults();
+        }
+      });
+
+      document.getElementById("new-round-btn").addEventListener("click", () => {
+        startNewRound();
+      });
+    });
+
+    function startNewRound() {
+      // Reset variables
+      questionCount = 0;
+      correctAnswers = 0;
+      usedQuestions = [];
+      
+      // Hide results and show quiz
+      document.getElementById("results-container").classList.add("hidden");
+      document.getElementById("quiz-content").classList.remove("hidden");
+      
+      // Load first question
+      loadNewQuestion();
+    }
+
+    function loadNewQuestion() {
+      // Reset interface
+      document.getElementById("options-container").innerHTML = "";
+      document.getElementById("translation").classList.add("hidden");
+      document.getElementById("next-btn").classList.add("hidden");
+      document.getElementById("show-translation").style.display = "inline-block";
+
+      // Increment question counter
+      questionCount++;
+
+      // Update progress bar
+      updateProgress();
+
+      // Choose random unused question
+      let availableQuestions = questions.filter(q => !usedQuestions.includes(q));
+      
+      if (availableQuestions.length === 0) {
+        availableQuestions = questions; // Reset if all were used
+        usedQuestions = [];
+      }
+
+      const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+      currentQuestion = availableQuestions[randomIndex];
+      usedQuestions.push(currentQuestion);
+
+      // Show topic
+      document.getElementById("topic-badge").innerText = currentQuestion.topic;
+
+      // Show question
+      document.getElementById("question").innerText = currentQuestion.question_en;
+      document.getElementById("translation").innerText = currentQuestion.question_pt;
+
+      // Show alternatives
+      for (let key in currentQuestion.options) {
+        let btn = document.createElement("button");
+        btn.classList.add("option-btn");
+        btn.innerText = `${key.toUpperCase()}) ${currentQuestion.options[key]}`;
+        btn.addEventListener("click", () => checkAnswer(key, btn));
+        document.getElementById("options-container").appendChild(btn);
+      }
+    }
+
+    function updateProgress() {
+      const percentage = (questionCount / 10) * 100;
+      document.getElementById("progress-fill").style.width = percentage + "%";
+      document.getElementById("progress-text").innerText = `Question ${questionCount} of 10`;
+    }
+
+    function checkAnswer(selected, btn) {
+      let correctAnswer = currentQuestion.answer;
+
+      if (selected === correctAnswer) {
+        btn.classList.add("correct");
+        correctAnswers++;
+      } else {
+        btn.classList.add("wrong");
+        // Highlight correct answer
+        let buttons = document.querySelectorAll(".option-btn");
+        buttons.forEach(b => {
+          if (b.innerText.startsWith(correctAnswer.toUpperCase())) {
+            b.classList.add("correct");
+          }
+        });
+      }
+
+      // Disable all buttons
+      let buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(b => (b.disabled = true));
+
+      // Show next question button or finish
+      if (questionCount < 10) {
+        document.getElementById("next-btn").innerText = "Next Question";
+      } else {
+        document.getElementById("next-btn").innerText = "Show Results";
+      }
+      
+      document.getElementById("next-btn").classList.remove("hidden");
+    }
+
+    function showResults() {
+      // Hide quiz content
+      document.getElementById("quiz-content").classList.add("hidden");
+      
+      // Show results container
+      document.getElementById("results-container").classList.remove("hidden");
+      
+      // Calculate score (0-10)
+      const score = correctAnswers;
+      const wrongAnswers = 10 - correctAnswers;
+      const accuracy = (correctAnswers / 10) * 100;
+      
+      // Update interface elements
+      document.getElementById("score-display").innerText = `${score}/10`;
+      document.getElementById("correct-answers").innerText = correctAnswers;
+      document.getElementById("wrong-answers").innerText = wrongAnswers;
+      document.getElementById("accuracy").innerText = `${accuracy.toFixed(0)}%`;
+      
+      // Determine class and message based on score
+      const scoreDisplay = document.getElementById("score-display");
+      const scoreMessage = document.getElementById("score-message");
+      
+      // Clear previous classes
+      scoreDisplay.className = "score-display";
+      
+      if (score >= 9) {
+        scoreDisplay.classList.add("score-excellent");
+        scoreMessage.innerHTML = "🎉 <strong>Excellent!</strong><br>You have great mastery of English!";
+        scoreMessage.style.background = "#d4edda";
+        scoreMessage.style.color = "#155724";
+      } else if (score >= 7) {
+        scoreDisplay.classList.add("score-good");
+        scoreMessage.innerHTML = "👏 <strong>Very Good!</strong><br>Keep practicing to improve even more.";
+        scoreMessage.style.background = "#d1ecf1";
+        scoreMessage.style.color = "#0c5460";
+      } else if (score >= 5) {
+        scoreDisplay.classList.add("score-average");
+        scoreMessage.innerHTML = "📚 <strong>Good Work!</strong><br>You're on the right track, keep studying.";
+        scoreMessage.style.background = "#fff3cd";
+        scoreMessage.style.color = "#856404";
+      } else {
+        scoreDisplay.classList.add("score-poor");
+        scoreMessage.innerHTML = "💪 <strong>Keep Trying!</strong><br>Practice makes perfect. Don't give up!";
+        scoreMessage.style.background = "#f8d7da";
+        scoreMessage.style.color = "#721c24";
+      }
+    }
+  </script>
+</body>
+</html>

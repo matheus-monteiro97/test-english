@@ -1,0 +1,226 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .quiz-container {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 2.5em;
+    }
+
+    .progress-container {
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4CAF50, #45a049);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 1.1em;
+      color: #666;
+    }
+
+    #question-container {
+      margin-bottom: 30px;
+    }
+
+    #question {
+      font-size: 1.3em;
+      color: #333;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    #show-translation {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background 0.3s;
+    }
+
+    #show-translation:hover {
+      background: #45a049;
+    }
+
+    #translation {
+      margin-top: 10px;
+      font-style: italic;
+      color: #666;
+      font-size: 1.1em;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #options-container {
+      margin-bottom: 30px;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 10px;
+      background: #f8f9fa;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1em;
+      text-align: left;
+      transition: all 0.3s;
+    }
+
+    .option-btn:hover {
+      background: #e9ecef;
+      border-color: #adb5bd;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .option-btn.correct {
+      background: #d4edda;
+      border-color: #28a745;
+      color: #155724;
+    }
+
+    .option-btn.wrong {
+      background: #f8d7da;
+      border-color: #dc3545;
+      color: #721c24;
+    }
+
+    #next-btn, #new-round-btn {
+      width: 100%;
+      padding: 15px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-bottom: 10px;
+    }
+
+    #next-btn:hover, #new-round-btn:hover {
+      background: #0056b3;
+    }
+
+    #new-round-btn {
+      background: #28a745;
+    }
+
+    #new-round-btn:hover {
+      background: #1e7e34;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      background: #6c757d;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.8em;
+      margin-bottom: 15px;
+    }
+
+    .results-container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .score-display {
+      font-size: 3em;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .score-excellent {
+      color: #28a745;
+    }
+
+    .score-good {
+      color: #17a2b8;
+    }
+
+    .score-average {
+      color: #ffc107;
+    }
+
+    .score-poor {
+      color: #dc3545;
+    }
+
+    .score-message {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .performance-stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .stat-label {
+      font-size: 0.9em;
+      color: #666;
+    }
